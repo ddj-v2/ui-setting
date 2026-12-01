@@ -6,3 +6,4 @@ From JSON/ZIP Export: 從 DDJ-v1/Zerojudge 上匯入
 Create a Post: 建立一篇部落格
 Evaluation systems of high schools and universities in Taiwan: 台灣各高中或大學之評測系統
 docs_homepage: 官網
+'On line {0}: Read {1}, expect {2}.': 第 {0} 行的答案錯誤，應為 {2}，得到 {1}。
