@@ -1,8 +1,12 @@
+import { registerTemplates } from './zj-templates';
+import { registerProfile } from './zj-profile';
 import { Context, SettingModel, Handler } from 'hydrooj';
 
 
 
 export async function apply(ctx: Context) {
+    registerProfile(ctx);
+    ctx.inject(['template'], registerTemplates);
 	ctx.Route('docs_homepage', '/homepage', Handler);
 	ctx.injectUI('Nav', 'docs_homepage', {url: '/homepage', before: 'problem_main'});
 

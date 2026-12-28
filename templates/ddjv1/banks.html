@@ -1,0 +1,21 @@
+{# @hydrooj/ui-default@4.59.2 · templates/user_detail.html #}
+{% if zjProfile %}
+{% macro progress(n, total) %}{{ n }}/{{ total }} 題（{% if total %}{{ (100 * n / total).toFixed(1) }}%{% else %}—{% endif %}）{% endmacro %}
+{% set labels = ['不曾嘗試','嘗試未通過','通過'] %}
+<div class="zj-verdicts">
+  <div>AC：{{ progress(zjProfile.solved, zjProfile.total) }}</div><small>一般提交統計</small>
+  {% for code, count in zjProfile.counts %}<div>{{ code }}：{{ count }} 次</div>{% endfor %}
+</div>
+{% for bank in zjProfile.groups %}
+<section class="zj-accepted zj-bank">
+  <h2>{{ bank.name }}（{{ bank.items.length }}）　{{ progress(bank.solved, bank.items.length) }}</h2>
+  <div>
+  {% for item in bank.items %}
+    {% set label = item[0] + '：' + labels[item[1]] %}
+    <a href="{{ url('problem_detail', pid=item[0]) }}" data-state="{{ item[1] }}" title="{{ label }}" aria-label="{{ label }}">{{ item[0] }}</a>
+  {% else %}目前沒有題目{% endfor %}
+  </div>
+  <footer>{% for state in [2,1,0] %}<span data-state="{{ state }}">a001</span>：{{ labels[state] }}　{% endfor %}</footer>
+</section>
+{% endfor %}
+{% endif %}

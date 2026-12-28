@@ -1,0 +1,357 @@
+/* Hydro supplies the grid, mobile drawer and all interaction handlers. */
+html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"] {
+  --zj-bar: #8ca3c3;
+  --zj-border: #ddd;
+  --zj-muted: #f5f5f5;
+  --zj-link: #337ab7;
+}
+
+html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"] :is(#menu.nav, .header--mobile) {
+  background: var(--zj-bar);
+  box-shadow: none;
+  border-bottom: 1px solid #e7e7e7;
+}
+html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"] #menu :is(.nav__item, .nav__item--round) {
+  color: white;
+  border-radius: 0;
+  font-weight: 400;
+}
+@media (min-width: 1200px) {
+  html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"] #menu .nav__list--main .nav__item {
+    font-size: 18px;
+  }
+}
+html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"] #menu .nav__item:is(:hover,:focus-visible,.nav--active) {
+  color: #243648;
+  background: #e7e7e7;
+}
+
+/* Restrict content overrides to public browsing pages. */
+html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"]:is(.page--homepage,.page--problem_main,.page--problem_detail,.page--record_main,.page--contest_main,.page--ranking) #panel {
+  background: white;
+  color: #333;
+  font: 14px/1.43 "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+
+  & .main { background: white; }
+  & .main > .row { max-width: 1170px; }
+  & .main .section {
+    background: white;
+    border: 1px solid var(--zj-border);
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: 20px;
+  }
+  & .section__header {
+    background: var(--zj-muted);
+    border-bottom: 1px solid var(--zj-border);
+    padding: 10px 15px;
+  }
+  & .section__title { color: #333; font-size: 16px; font-weight: 500; }
+  & .section__body:not(.no-padding) { padding: 15px; }
+  & .section__body a:not([class]), & .data-table .col--name a {
+    color: var(--zj-link);
+  }
+  & .data-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  & .data-table :is(th,td) {
+    padding-block: 8px;
+    border-top: 1px solid var(--zj-border);
+    height: auto;
+    line-height: 1.43;
+  }
+  & .data-table th {
+    color: #333;
+    background: white;
+    font-weight: bold;
+    border-bottom: 2px solid var(--zj-border);
+  }
+  & .data-table tbody tr:hover { background: var(--zj-muted); }
+  & [data-fragment-id="problem_list"] { overflow-x: auto; }
+  & #searchForm .search { border: 1px solid #ccc; box-shadow: inset 0 1px 1px #0001; }
+  & #searchForm button, & .primary.button {
+    background: var(--zj-link);
+    color: white;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  & .primary.button:hover, & #searchForm button:hover { background: #286090; }
+  & .section__tab-header-item { color: var(--zj-link); border-radius: 0; }
+  & .section__tab-header-item.tab--active {
+    color: #555;
+    background: white;
+    border: 1px solid var(--zj-border);
+    border-bottom-color: white;
+  }
+  & .footer { background: white; border-top: 1px solid #eee; color: #777; }
+}
+html.zj-ddjv1.page--homepage[data-layout="basic"][data-mantine-color-scheme="light"] #panel .data-table :is(th,td) {
+  padding-block: 5px;
+}
+html.zj-ddjv1.page--problem_detail[data-layout="basic"][data-mantine-color-scheme="light"] #panel {
+  & .section__header:has(h1.section__title) {
+    background: white;
+    text-align: center;
+    padding-block: 18px;
+  }
+  & h1.section__title { font-size: clamp(22px, 3vw, 36px); line-height: 1.2; overflow-wrap: anywhere; }
+  & .problem__tags { text-align: center; color: #666; }
+  & .problem-content .typo { font-size: 16px; line-height: 1.65; }
+  & .problem-content .typo :is(h2,h3) {
+    background: var(--zj-muted);
+    border: 1px solid var(--zj-border);
+    color: #333;
+    padding: 10px 15px;
+    margin: 18px 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  & .problem-content pre {
+    background: #f7f7f7;
+    border: 1px solid #e3e3e3;
+    padding: 10px;
+    overflow-x: auto;
+    font: 14px/1.5 Consolas, monospace;
+  }
+}
+
+/* Bootstrap 3 container widths. Keep Hydro's drawer and sticky menu mechanics. */
+html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"] {
+  --zj-width: 100%;
+  @media (min-width: 768px) { --zj-width: 750px; }
+  @media (min-width: 992px) { --zj-width: 970px; }
+  @media (min-width: 1200px) { --zj-width: 1170px; }
+
+  @media (min-width: 1000px) {
+    & #menu > .row { max-width: var(--zj-width); margin-inline: auto; }
+    & #menu .nav__item { border-bottom: none; text-shadow: none; }
+    & #menu .nav__item:hover { color: #333; background: transparent; }
+    & #menu .nav__item.nav--active { background: #e7e7e7; color: #333; }
+  }
+
+  &:is(.page--homepage,.page--problem_main,.page--problem_detail,.page--record_main,.page--contest_main,.page--ranking) #panel .main {
+    & > .row { max-width: var(--zj-width); margin-inline: auto; }
+    & > .row > .columns { padding-inline: 15px; min-width: 0; }
+    & .data-table :is(th,td) { padding-inline: 8px; vertical-align: middle; }
+    & .data-table tbody tr:not(:hover):not(.selected) { background-color: white; }
+    & .data-table tbody tr:hover > td { background-color: #f5f5f5; }
+    & .data-table a.link:hover { color: #23527c; text-decoration: underline; }
+    & .pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0;
+      margin: 20px auto;
+    }
+    & .pager__item {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 0;
+      color: var(--zj-link);
+      margin: 0 0 0 -1px;
+      padding: 6px 12px;
+      line-height: 20px;
+      height: auto;
+    }
+    & a.pager__item:hover { color: #23527c; background: #eee; }
+    & .pager__item.current { color: white; background: var(--zj-link); border-color: var(--zj-link); }
+  }
+
+  &.page--homepage #panel .main {
+    & .section__header { padding: 9px; border: 1px solid #e3e3e3; }
+    & .section:has(.section__header) { border: 0; }
+    & .data-table :is(td,th) { padding: 5px; }
+  }
+
+  &.page--problem_main #panel .main {
+    & .section.display-mode { border: 0; }
+    & #searchForm { margin: 0 0 15px; }
+    & #searchForm .search { background: white; border-radius: 0; }
+    & #searchForm :is(input,select) { color: #555; font-size: 14px; background: white; }
+    & #searchForm .search:focus-within { border-color: #66afe9; box-shadow: 0 0 8px #66afe966; }
+    & .data-table .col--pid { color: #555; font-variant-numeric: tabular-nums; }
+  }
+
+  &.page--problem_detail #panel .main > .row[data-sticky-parent] {
+    & > .medium-9 > .section { border: none; }
+    & .section__header:has(h1) { border: none; padding-bottom: 0; }
+    & .problem__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; }
+    & .problem__tag-item { border: none; background: transparent; padding: 0; font-size: 14px; }
+    & a.problem__tag-item { color: var(--zj-link); }
+    & .section--problem-sidebar .menu__link { border-bottom: 1px solid #eee; padding: 10px 15px; }
+    & .section--problem-sidebar .menu__link:hover { background: #f5f5f5; color: #23527c; }
+    & .problem-content .typo {
+      border: 1px solid #ddd;
+      padding: 15px;
+      overflow-wrap: anywhere;
+    }
+    & .problem-content .typo > :is(h2,h3) {
+      margin: 20px -15px 15px;
+      border-width: 1px 0;
+      line-height: 1.43;
+      font-size: 14px;
+      font-weight: normal;
+    }
+    & .problem-content .typo > :is(h2,h3):first-child { margin-top: -15px; border-top: none; }
+    & .problem-content pre { border-radius: 0; white-space: pre; color: #333; }
+  }
+}
+
+/* author-scoreboard renders layout/html5.html in an independent document.
+   Scope to its body child so the homepage wrapper with the same ID is untouched. */
+html.zj-ddjv1[data-mantine-color-scheme="light"] body > #ranking_author {
+  background: #fff;
+  color: #333;
+  font: 14px/1.43 "Helvetica Neue", Arial, sans-serif;
+  overflow-x: auto;
+  & table.data-table { width: 100%; border-collapse: collapse; table-layout: auto; }
+  & .data-table :is(td,th) {
+    height: auto;
+    padding: 5px;
+    border-top: 1px solid #ddd;
+    line-height: 20px;
+    vertical-align: middle;
+  }
+  & .data-table th { color: #333; background: white; font-weight: bold; border-bottom: 2px solid #ddd; }
+  & tbody tr:hover td { background: #f5f5f5; }
+  & .col--rp { text-align: right; width: 1%; white-space: nowrap; }
+  & .col--user { overflow-wrap: anywhere; }
+  & .pager { text-align: center; margin: 10px 0; }
+  & .pager__item { color: #337ab7; padding: 4px 8px; border: 1px solid #ddd; }
+  & .pager__item.current { background: #337ab7; color: white; }
+  @media (max-width: 600px) {
+    & .data-table :is(.col--bio,.col--rank) { display: none; }
+    & .data-table th.col--user { font-size: 0; text-align: left; }
+    & .data-table th.col--user::before { content: "Top Author"; font-size: 14px; }
+  }
+}
+
+html.zj-ddjv1[data-layout="basic"][data-mantine-color-scheme="light"] {
+  &.page--homepage #panel #authorRankingIframe { display: block; }
+  &.page--ranking #panel [data-fragment-id="ranking"] {
+    overflow-x: auto;
+    & .data-table :is(.col--ac,.col--rp,.col--detail) { text-align: right; font-variant-numeric: tabular-nums; }
+    & .data-table .row--me td { background: #d9edf7; }
+    & .data-table .col--ac { color: #3c763d; font-weight: bold; }
+  }
+  &.page--contest_main #panel .contest__list {
+    margin: 0;
+    padding: 0;
+    & .contest__item { padding: 8px; border: none; border-top: 1px solid #ddd; background: white; }
+    & .contest__item:hover { background: #f5f5f5; }
+    & .contest__title { font-size: 16px; line-height: 1.43; margin: 0 0 4px; }
+    & .contest__title a { color: #337ab7; }
+    & .contest__title a:hover { color: #23527c; text-decoration: underline; }
+    & .contest__date { background: transparent; border: none; color: #555; }
+    & .contest__date :is(.numbox__num,.numbox__text) { font-size: 14px; line-height: 20px; color: #555; }
+    & .supplementary { margin: 0; font-size: 13px; color: #777; }
+  }
+}
+
+/* UserStatistic layout, keeping Hydro's tabs and permission-controlled actions. */
+html:not(.zj-ddjv1) .zj-accepted, html[data-mantine-color-scheme="dark"] .zj-accepted { display: none; }
+html.zj-ddjv1.page--user_detail[data-layout="basic"][data-mantine-color-scheme="light"] #panel {
+  background: white;
+  & .main { background: white; }
+  & .main > .row:has(.profile-header) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 20px 30px;
+    max-width: var(--zj-width);
+    padding: 0 15px;
+    margin: 0 auto;
+    color: #333;
+    font: 14px/1.42857 Consolas, "Courier New", monospace;
+    &::before, &::after { display: none; }
+    & > .medium-9, & > .medium-9 > .section { display: contents; }
+    & > .medium-3 { width: auto; padding: 0; min-width: 0; }
+    & .profile-content { margin: 0; min-width: 0; }
+    & .profile-header, & .zj-accepted, & > .medium-3 .section {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 0;
+      box-shadow: none;
+      min-height: 0;
+      padding: 0;
+    }
+    & .profile-header::before, & .zj-accepted h2 {
+      display: block;
+      position: static;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 15px;
+      font: 500 16px/1.1 Consolas, "Courier New", monospace;
+    }
+    & .profile-header::before { content: "基本資訊"; }
+    & .profile-header__content, & .zj-accepted > div { padding: 15px; overflow-wrap: anywhere; }
+    & .profile-header__content :is(.media,.media__left,.media__body) {
+      display: block; width: auto; padding: 0; margin: 0; text-align: left;
+    }
+    & .user-profile-avatar { width: 48px; height: 48px; margin-bottom: 8px; }
+    & .profile-header__main :is(h1,p,small), & .profile-header__contact-bar {
+      position: static; color: #333; text-shadow: none; text-align: left; line-height: 1.5; font-size: 12px;
+    }
+    & .profile-header__main h1 { font-size: 16px; color: #337ab7; }
+    & .profile-header__contact-item:not(.user-profile-badge) { color: #337ab7; }
+    & .zj-accepted { display: block; margin-bottom: 20px; }
+    & .zj-accepted a { font: bold 14px Arial, sans-serif; color: #00bb00; }
+    & .zj-accepted a:hover { text-decoration: underline; }
+    & .zj-accepted footer { font-size: smaller; padding: 10px 15px; border-top: 1px solid #ddd; background: #f5f5f5; }
+    & .profile-content .section__tab-container { margin: 0; border: 1px solid #ddd; }
+    & .profile-content .section__tab-header-wrapper { background: #f5f5f5; }
+    & .profile-content .section__tab-header-item { color: #337ab7; text-shadow: none; }
+    @media (min-width: 992px) {
+      grid-template-columns: minmax(0,1fr) minmax(0,3fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      & .profile-header { grid-area: 1 / 1; }
+      & > .medium-3 { grid-area: 2 / 1; }
+      & .profile-content { grid-area: 1 / 2 / 3 / 3; }
+    }
+  }
+}
+
+html.zj-ddjv1.page--user_detail[data-layout="basic"][data-mantine-color-scheme="light"] #panel .main > .row:has(.profile-header) {
+  & .zj-bank [data-state] { font: 14px Arial, sans-serif; color: #666; }
+  & .zj-bank [data-state="1"] { font-weight: bold; }
+  & .zj-bank [data-state="2"] { font-weight: bold; color: #00bb00; }
+  & .zj-bank h2 { line-height: 1.5; }
+  & .zj-verdicts { margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; color: #333; text-shadow: none; }
+  & .zj-verdicts small { display: block; color: #666; margin: 12px 0 4px; }
+}
+html:not(.zj-ddjv1) .zj-verdicts, html[data-mantine-color-scheme="dark"] .zj-verdicts { display: none; }
+
+html.zj-ddjv1.page--domain_edit .zj-editor {
+  margin: 10px 0 20px;
+  & .zj-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+  & input:not([type=checkbox]) { flex: 1 1 150px; min-width: 0; border: 1px solid #aaa; padding: 8px; }
+  & .button, & label { margin: 0; }
+  & .button:last-child:not(:only-child) { color: #a94442; }
+}
+html.zj-ddjv1[data-mantine-color-scheme="light"]:is(.page--contest_main,.page--discussion_main,.page--discussion_node) #panel {
+  background: white;
+  & .main > .row { max-width: var(--zj-width); }
+  & .section:has(.zj-list) { background: white; border: 0; box-shadow: none; }
+  & .zj-list { font: 14px/1.42857 "Helvetica Neue", Arial, sans-serif; color: #333; }
+  & .zj-list h2 { font-size: 30px; line-height: 1.1; font-weight: 500; margin: 20px 0 10px; }
+  & .zj-scroll { overflow-x: auto; margin-bottom: 20px; }
+  & .zj-scroll table { width: 100%; min-width: 690px; border-collapse: collapse; }
+  & .zj-scroll :is(th,td) { padding: 8px; vertical-align: top; text-align: left; border-top: 1px solid #ddd; overflow-wrap: anywhere; }
+  & .zj-scroll th { font-weight: normal; white-space: nowrap; }
+  & .zj-scroll tr:hover { background: #f5f5f5; }
+  & .zj-scroll a { color: #337ab7; }
+  & .zj-scroll a:hover { color: #23527c; text-decoration: underline; }
+  & .zj-scroll .highlight { background: #fcf8e3; }
+  & .zj-forum td:last-child { font-size: smaller; }
+  & .zj-contests .supplementary { font-size: 12px; margin: 4px 0 0; color: #777; }
+}
+
+/* The native promotional cards duplicate rows and depend on a dark background. */
+html.zj-ddjv1.page--contest_main[data-mantine-color-scheme="light"] #panel .columns:has(.zj-contests) > .section--contest {
+  display: none;
+}
+html.zj-ddjv1[data-mantine-color-scheme="light"] #panel .zj-forum {
+  & abbr { white-space: nowrap; }
+  & .discussion-node-tag { display: inline; border: none; padding: 0; background: none; font-size: 13px; }
+  & .discussion-node-tag .icon { display: none; }
+}

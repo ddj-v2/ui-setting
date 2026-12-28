@@ -1,0 +1,52 @@
+/* Preserve Hydro's form DOM and Turnstile's configured XPath targets. */
+html.zj-ddjv1[data-mantine-color-scheme="light"]:is(.page--user_login,.page--user_register,.page--user_register_with_code,.page--user_register_mail_sent) {
+  & body, & #panel, & #panel .main { background:#fff; color:#333; }
+  & #panel .main { padding:40px 15px; min-height:430px; }
+  & #panel .immersive--content {
+    width:360px; max-width:100%; margin:0 auto; padding:0;
+    color:#333; text-shadow:none; font:14px/1.5 Arial,"Microsoft JhengHei",sans-serif;
+  }
+  & #panel h1 { color:#333; font:500 22px/1.4 Arial,sans-serif; margin:0 0 22px; text-align:center; }
+  & #panel label.textbox { display:block; color:#555; font-size:14px; margin-bottom:16px; }
+  & #panel label.textbox input {
+    display:block; width:100%; box-sizing:border-box; background:#fff; color:#333;
+    border:1px solid #ccc; border-radius:0; padding:7px 10px; height:36px;
+    box-shadow:inset 0 1px 1px #0001;
+  }
+  & #panel label.textbox input:focus { outline:2px solid #8ca3c3; outline-offset:1px; }
+  & #panel label.textbox input:disabled { background:#eee; }
+  & #panel label.checkbox { color:#555 !important; }
+  & #panel .button { border-radius:0; text-shadow:none; background:#fff; color:#337ab7; border:1px solid #ccc; }
+  & #panel .button.primary { background:#337ab7; border-color:#2e6da4; color:#fff; }
+  & #panel .button.primary:hover { background:#286090; }
+  & #panel .supplementary, & #panel .supplementary a { color:#337ab7; }
+  & #panel .cf-turnstile { margin:16px 0; min-height:65px; max-width:100%; }
+  & #panel .footer { background:#f5f5f5; color:#777; border-top:1px solid #ddd; }
+}
+
+html.zj-ddjv1.dd-auth[data-mantine-color-scheme="light"] {
+  & #panel .nav--placeholder { height:0; }
+  & #panel .main .immersive--content { margin:26px auto; width:370px; }
+  & #panel .main label.textbox {
+    display:flex; align-items:center; justify-content:space-between;
+    background:#eee; color:#444; padding:0 0 0 10px; border:1px solid #ccc;
+    line-height:1.4; text-align:left; gap:6px;
+  }
+  & #panel .main label.textbox input {
+    width:70%; flex:none; min-width:0; height:34px; margin:0; border:0; border-left:1px solid #ccc;
+  }
+  & #panel .main .supplementary.inverse a, & #panel .footer a, & #panel .main .dd-switch { color:#337ab7 !important; }
+  & #panel .main .dd-switch { display:block; padding:14px 0; text-align:center; border-top:1px solid #eee; margin-top:16px; }
+  & #panel .main input[type=checkbox] { appearance:auto; opacity:1; position:static; width:15px; height:15px; }
+  & #panel .main .checkbox::before, & #panel .main .checkbox::after { display:none; }
+  & #panel .header--mobile, & #menu.nav { background:#8ca3c3; color:white; }
+  & #panel .footer { color:#555; }
+  @media(max-width:600px) {
+    & #panel .main .immersive--content { margin:12px auto; }
+    & #panel .main label.textbox input { width:65%; }
+  }
+}
+html.zj-ddjv1.dd-auth #panel .header--mobile__domain {
+  color:white;
+  font:bold italic 23px/50px Georgia,serif;
+}

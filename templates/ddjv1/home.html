@@ -1,0 +1,57 @@
+{# @hydrooj/ui-default@4.59.2 · templates/main.html, partials/homepage/contest.html #}
+<div class="dd-intro">
+  <section class="dd-guide">
+    <h3>適合所有中學生及初學者的 Online Judge 系統</h3>
+    <div>AC (Accept)：通過所有測試資料</div>
+    <div>NA (Not Accept)：部分測試資料未通過</div>
+    <div>WA (Wrong Answer)：答案錯誤，請檢查輸出內容與格式</div>
+    <div>TLE (Time Limit Exceed)：執行時間超過限制</div>
+    <div>MLE (Memory Limit Exceed)：記憶體使用超過限制</div>
+    <div>OLE (Output Limit Exceed)：輸出超過限制</div>
+    <div>RE (Runtime Error)：程式執行時發生錯誤，例如陣列越界</div>
+    <div>CE (Compile Error)：編譯失敗，請查看編譯器訊息</div>
+    <div>SE (System Error)：評測系統發生錯誤</div>
+    <div class="dd-shortcuts">
+      <a class="dd-primary" href="{{ url('problem_main') }}">分類題庫</a>
+      <a class="dd-primary" href="{{ url('record_main') }}">解題動態</a>
+      <a class="dd-primary" href="{{ url('discussion_main') }}">討論區</a>
+    </div>
+  </section>
+  <section class="dd-home-contests" aria-label="競賽列表">
+    {% for contestDoc in homeContests %}
+    {% set detail = url('contest_detail', tid=contestDoc.docId) %}
+    {% set joined = homeStatuses[contestDoc.docId].attend %}
+    <article>
+      <strong><a href="{{ detail }}" data-emoji-enabled>{{ contestDoc.title }}</a></strong>
+      <pre>說明：{{ contestDoc.content or '暫無說明' }}</pre>
+      {% if joined %}
+        <a class="dd-join" href="{{ detail }}">進入競賽</a>
+      {% elif handler.user.hasPerm(perm.PERM_ATTEND_CONTEST) and handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+        <a class="dd-join" href="{{ detail }}">參加競賽</a>
+      {% else %}
+        <a class="dd-join" href="{{ detail }}">查看競賽</a>
+      {% endif %}
+    </article>
+    {% else %}
+      <a href="{{ url('contest_main') }}">查看競賽列表</a>
+    {% endfor %}
+  </section>
+  {% if recentProblems.length %}{% include "ddjv1/recent.html" %}{% endif %}
+  {% if boards.length %}
+  <aside class="dd-boards" aria-label="首頁排行">
+    {% for board in boards %}
+    <table>
+      <thead><tr><th scope="col">{{ board.title }}</th><th scope="col">{{ board.label }}</th></tr></thead>
+      <tbody>
+      {% for person in board.rows %}
+        <tr><td><a href="{{ url('user_detail', uid=person.uid) }}">{{ person.name }}</a></td><td>{{ person.count }}</td></tr>
+      {% else %}
+        <tr><td colspan="2">暫無資料</td></tr>
+      {% endfor %}
+      </tbody>
+      <tfoot><tr><td colspan="2"><a href="{{ board.href }}" aria-label="{{ board.title }} 完整排行">more...</a></td></tr></tfoot>
+    </table>
+    {% endfor %}
+  </aside>
+  {% endif %}
+</div>

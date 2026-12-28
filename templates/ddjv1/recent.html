@@ -1,0 +1,17 @@
+{# @hydrooj/ui-default@4.59.2 · templates/partials/homepage/recent_problems.html #}
+<section class="dd-recent" aria-labelledby="dd-recent-title">
+  <h2 id="dd-recent-title">最近更新</h2>
+  {% set split = Math.ceil(recentProblems.length / 2) %}
+  <div class="dd-recent-columns">
+    {% for column in [recentProblems.slice(0, split), recentProblems.slice(split)] %}
+    {% if column.length %}
+    <ul>
+      {% for pdoc in column %}
+      {% set pid = pdoc.pid or pdoc.docId %}
+      <li>{{ pid }}. <a href="{{ url('problem_detail', pid=pid) }}">{{ pdoc.title }}</a>{% if pdoc.tag.length %}<small> -- {% for tag in pdoc.tag %}<a href="{{ url('problem_main', query={q:'category:' + ('"' + tag + '"' if tag.includes(' ') else tag)}) }}">{{ tag }}</a>{% endfor %}</small>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>

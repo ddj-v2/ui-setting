@@ -1,0 +1,25 @@
+{# @hydrooj/ui-default@4.59.2 · templates/contest_main.html #}
+<div class="zj-list zj-contests">
+{% for group in ddContests %}
+  {% set done = loop.index0 == 2 %}
+  {% set status = ['進行中','尚未開始','已結束'][loop.index0] %}
+  {% if group.length %}
+  <h2>{% if done %}已結束的競賽{% else %}{{ group.length }}個競賽{{ status }}{% endif %}</h2>
+  <div class="zj-scroll"><table>
+    <thead><tr>
+      <th style="width:25%">主辦人</th><th style="width:{{ 50 if done else 41.67 }}%">說明</th>
+      <th style="width:16.67%">開始時間</th>{% if not done %}<th>進行時間</th>{% endif %}<th>競賽狀態</th>
+    </tr></thead>
+    <tbody>
+    {% for d in group %}
+      <tr><td><a href="{{ d.user }}">{{ d.name }}</a></td>
+        <td><div><a href="{{ d.href }}" data-emoji-enabled>{{ d.title }}</a></div></td>
+        <td>{{ datetimeSpan(d.start, false, 'YYYY-MM-DD HH:mm')|safe }}</td>
+        {% if not done %}<td>{{ Math.floor(d.mins / 60) }} 小時 {{ d.mins % 60 }} 分</td>{% endif %}
+        <td>{{ status }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% endif %}
+{% endfor %}
+</div>

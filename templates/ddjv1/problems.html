@@ -1,0 +1,62 @@
+{# @hydrooj/ui-default@4.59.2 · templates/problem_main.html, partials/problem_list.html #}
+{% import "ddjv1/paginator.html" as paginator with context %}
+{% import "components/record.html" as record with context %}
+{% import "components/problem.html" as problem with context %}
+{% import "components/nothing.html" as nothing with context %}
+<div data-fragment-id="problem_list">
+{% if not pdocs.length %}
+  {{ nothing.render('Sorry, there are no problems in the problem set.') }}
+{% else %}
+  {{ paginator.render(page, ppcount, position='top', add_qs=utils.buildQueryString(q=qs, sort='' if sort == 'default' else sort)) }}
+  <table class="data-table dd-problems">
+    <thead>
+      <tr>
+        <th class="dd-id">序號</th>
+        <th class="col--checkbox display-mode-hide">
+          <label class="compact checkbox">
+            <input type="checkbox" name="select_all" data-checkbox-toggle="problem">
+          </label>
+        </th>
+        <th class="col--pid display-mode-hide">{{ _('ID') }}</th>
+        <th class="col--name">題目</th>
+        <th class="dd-people">通過人數</th>
+        <th class="dd-tags">標籤</th>
+        <th class="dd-date">加入時間</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for pdoc in pdocs -%}
+      {% set psdoc = psdict[pdoc.docId] %}
+      <tr data-pid="{{ pdoc.docId }}">
+        {% set meta = ddProblems[pdoc.docId] %}
+        <td class="dd-id">{{ meta.serial }}
+          {% if psdoc.rid and psdoc.status == STATUS.STATUS_ACCEPTED %}
+          <a class="dd-check" title="已成功解出" aria-label="已成功解出，查看提交紀錄" href="{{ url('record_detail', rid=psdoc.rid) }}">✓</a>
+          {% endif %}
+        </td>
+        <td class="col--checkbox display-mode-hide">
+          <label class="compact checkbox">
+            <input type="checkbox" data-checkbox-group="problem" data-checkbox-range>
+          </label>
+        </td>
+        <td class="col--pid display-mode-hide">{{ pdoc.docId }}</td>
+        <td class="col--name col--problem-name" data-star-action="{{ url('problem_detail', pid=pdoc.docId) }}" {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %} data-star="{{ psdoc.star }}"{% endif %}>
+          {{ problem.render_problem_title(pdoc, show_tags=false) }}
+        </td>
+        <td class="dd-people">
+          {% if meta.passed != undefined %}
+          <span title="{{ meta.attempted }} 人嘗試，{{ meta.passed }} 人通過">{{ Math.round(100 * meta.passed / meta.attempted) if meta.attempted else 0 }}% /
+          <a href="{{ url('record_main', query={pid:pdoc.docId}) }}">{{ meta.passed }} 人</a></span>
+          {% else %}—{% endif %}
+        </td>
+        <td class="dd-tags">{% for tag in pdoc.tag %}
+          <a class="problem__tag-link" href="{{ url('problem_main', query={q:'category:' + ('"' + tag + '"' if tag.includes(' ') else tag)}) }}">{{ tag }}</a>
+        {% endfor %}</td>
+        <td class="dd-date">{% if meta.created %}{{ datetimeSpan(meta.created, false, 'YYYY-MM-DD')|safe }}{% endif %}</td>
+      </tr>
+    {%- endfor -%}
+    </tbody>
+  </table>
+  {{ paginator.render(page, ppcount, controls=true, add_qs=utils.buildQueryString(q=qs, sort='' if sort == 'default' else sort)) }}
+{% endif %}
+</div>

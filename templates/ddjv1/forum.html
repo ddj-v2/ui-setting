@@ -1,0 +1,27 @@
+{# @hydrooj/ui-default@4.59.2 · templates/discussion_main_or_node.html, partials/discussion_list.html #}
+{% if not ddocs.length %}
+  {% include "partials/discussion_list.html" %}
+{% else %}
+{% import "ddjv1/paginator.html" as paginator with context %}
+{% set node = page_name == 'discussion_node' %}
+<div class="zj-list zj-forum"><div class="zj-scroll"><table>
+  <thead><tr><th style="width:9%">ID</th><th style="width:13%">使用者</th>
+    {% if not node %}<th style="width:13%">題目</th>{% endif %}
+    <th>主旨</th><th style="width:6%">點閱</th><th style="width:19%">發表日期</th></tr></thead>
+  <tbody>
+  {% for d in ddocs %}
+    <tr class="{{ 'highlight' if d.highlight else '' }}">
+      <td><abbr title="{{ d._id }}">{{ String(d._id).slice(-6) }}</abbr></td>
+      <td><a href="{{ url('user_detail', uid=d.owner) }}">{{ udict[d.owner].uname or d.owner }}</a></td>
+      {% if not node %}
+      <td><a class="discussion-node-tag" href="{{ url('discussion_node', type=model.discussion.typeDisplay[d.parentType], name=d.parentId) }}">{{ vndict[d.parentType][d.parentId].title or '—' }}</a></td>
+      {% endif %}
+      <td><div>{% if d.pin %}置頂 · {% endif %}<a data-emoji-enabled href="{{ url('discussion_detail', did=d._id, anchor=d.updateAt.getTime()) }}">{{ d.title }}</a>
+      {% if d.hidden %}<span class="text-orange">({{ _('Hidden') }})</span>{% endif %}</div></td>
+      <td>{{ d.views or 0 }}</td><td>{{ datetimeSpan(d._id.getTimestamp(), false, 'YYYY-MM-DD HH:mm')|safe }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% if page != undefined and dpcount != undefined %}{{ paginator.render(page, dpcount) }}{% endif %}
+{% endif %}
