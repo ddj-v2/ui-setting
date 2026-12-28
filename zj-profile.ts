@@ -1,6 +1,6 @@
 import { Context, DomainModel, DocumentModel, STATUS, UserModel, PERM, ProblemModel, RecordModel, SettingModel, STATUS_SHORT_TEXTS } from 'hydrooj';
 
-const domain = 'ddj-v1';
+const domain = 'ddj_v1';
 const legacy = [
     ['zjBasic', '基礎題庫'], ['zjContest', '競賽題庫'], ['zjIoi', 'IOI/APCS'],
     ['zjUva', 'UVa 題庫'], ['zjOther', '原創/不分類題庫'],

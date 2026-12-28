@@ -25,7 +25,7 @@ function usePager(source: string) {
 export function registerTemplates(ctx: Context) {
     const generated = new Map<string, string>();
     ctx.on('handler/create', (h) => {
-        if (h.domain?._id !== 'ddj-v1') return;
+        if (h.domain?._id !== 'ddj_v1') return;
         const render = h.renderHTML.bind(h);
         h.renderHTML = async (name, args) => {
             const registry = (ctx as any).template?.registry;

@@ -202,13 +202,13 @@ function problemTable() {
 
 export function layout(ctx) {
   const root = document.documentElement;
-  if (ctx?.domainId === 'ddj-v1' && root.dataset.mantineColorScheme === 'light' && root.dataset.page === 'author_ranking') {
+  if (ctx?.domainId === 'ddj_v1' && root.dataset.mantineColorScheme === 'light' && root.dataset.page === 'author_ranking') {
     const rows = document.querySelectorAll('#ranking_author tbody tr.row--me');
     if (rows.length > 1) rows[0].remove();
     // The author's navigation interceptor resolves relative URLs against the site root.
     for (const a of document.querySelectorAll('#ranking_author .dd-pager a')) a.target = '_parent';
   }
-  if (ctx?.domainId !== 'ddj-v1' || root.dataset.mantineColorScheme !== 'light') return;
+  if (ctx?.domainId !== 'ddj_v1' || root.dataset.mantineColorScheme !== 'light') return;
   const auth = root.dataset.layout === 'immersive' && ['user_login','user_register','user_register_with_code','user_register_mail_sent'].includes(root.dataset.page);
   if (auth) root.classList.add('dd-auth');
   if (!auth && root.dataset.layout !== 'basic') return;

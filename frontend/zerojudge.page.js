@@ -5,7 +5,7 @@ import './zj-auth.css';
 
 // ui-default populates UiContext before calling _hydroLoad, including on custom hosts.
 function syncTheme() {
-  document.documentElement.classList.toggle('zj-ddjv1', window.UiContext?.domainId === 'ddj-v1');
+  document.documentElement.classList.toggle('zj-ddjv1', window.UiContext?.domainId === 'ddj_v1');
 }
 
 syncTheme();

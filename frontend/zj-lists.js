@@ -62,7 +62,7 @@ function editor(field) {
 }
 
 export function initLists(ctx) {
-  if (ctx?.domainId !== 'ddj-v1') return;
+  if (ctx?.domainId !== 'ddj_v1') return;
   const field = document.querySelector('html.page--domain_edit textarea[name="zjBanks"]');
   if (field) editor(field);
 }
